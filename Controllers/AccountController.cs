@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.DTOs.Account;
 using WebApplication1.Interfaces;
@@ -25,6 +26,7 @@ namespace WebApplication1.Controllers
         }
 
         [HttpPost("login")]
+        [EnableRateLimiting("login")]
         public async Task<IActionResult> Login([FromBody] LoginDto loginDto)
         {
             if(!ModelState.IsValid)

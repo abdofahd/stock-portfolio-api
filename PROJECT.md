@@ -32,6 +32,11 @@ ASP.NET Core Web API (.NET 10) لإدارة الأسهم والتعليقات ع
 | `api/portfolio` | GET (أسهم الـ user الحالي) | نعم |
 | `api/portfolio/{stockId}` | POST, DELETE | نعم |
 
+## Rate limiting والـ proxy
+- `POST api/account/login` ليه حد 5 محاولات في الدقيقة لكل IP، وبعدها بيرجع 429 (من غير body).
+- العدادات في الـ memory: بتتصفر مع الـ restart ومش مشتركة بين أكتر من server.
+- Forwarded Headers (`X-Forwarded-For` و `X-Forwarded-Proto`) بتتقبل بس من proxy على نفس الجهاز (localhost).
+
 ## طريقة الكود المتبعة
 Controller ثم Repository (interface متسجل Scoped في `Program.cs`) ثم DbContext.
 
