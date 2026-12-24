@@ -4,11 +4,12 @@ ASP.NET Core Web API (.NET 10) لإدارة الأسهم والتعليقات ع
 اسم المشروع والـ namespace: `WebApplication1`.
 
 ## التقنيات
-- EF Core 10 + SQL Server (`FAHD\SQLEXPRESS`، داتابيز `finshark`، Windows Auth)
+- EF Core 10 + SQL Server (داتابيز `finshark`، Windows Auth)
 - ASP.NET Identity + JWT Bearer
 - Swagger (في Development بس)، و Newtonsoft.Json (تجاهل ReferenceLoop)
 
 ## الهيكل
+- `README.md`: شرح المشروع وطريقة التشغيل (بالإنجليزي)
 - `Controllers/`: Account, Stock, Comment, Portfolio
 - `Repository/` + `Interfaces/`: الوصول للبيانات
 - `Extensions/ClaimsExtensions.cs`: `User.GetUsername()` من الـ token
