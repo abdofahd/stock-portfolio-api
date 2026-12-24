@@ -2,7 +2,7 @@
   "$schema": "https://github.com/Azure/data-api-builder/releases/latest/download/dab.draft.schema.json",
   "data-source": {
     "database-type": "mssql",
-    "connection-string": "Server=FAHD\\SQLEXPRESS;Database=finshark;Integrated Security=True;Encrypt=False"
+    "connection-string": "Server=.\\SQLEXPRESS;Database=finshark;Integrated Security=True;Encrypt=False"
   },
   "runtime": {
     "rest": { "enabled": false },
