@@ -14,12 +14,14 @@ namespace WebApplication1.Controllers
         private readonly UserManager<AppUser> _userManager;
         private readonly ITokenService _tokenService;
         private readonly SignInManager<AppUser> _signInManager;
+        private readonly ILogger<AccountController> _logger;
 
-        public AccountController(UserManager<AppUser> userManager, ITokenService tokenService, SignInManager<AppUser> signInManager)
+        public AccountController(UserManager<AppUser> userManager, ITokenService tokenService, SignInManager<AppUser> signInManager, ILogger<AccountController> logger)
         {
             _userManager = userManager;
             _tokenService = tokenService;
             _signInManager = signInManager;
+            _logger = logger;
         }
 
         [HttpPost("login")]
@@ -93,7 +95,8 @@ namespace WebApplication1.Controllers
             }
             catch (Exception e)
             {
-                return StatusCode(500, e);
+                _logger.LogError(e, "Registration failed");
+                return StatusCode(500, new { message = "Registration failed. Please try again later." });
             }
         }
     }

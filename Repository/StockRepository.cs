@@ -83,6 +83,21 @@ namespace WebApplication1.Repository
             return await _context.Stocks.AnyAsync(s => s.Id == id);
         }
 
+        public async Task<Stock?> PatchStockAsync(int id, PatchUpdateStockDto stockDto)
+        {
+            var stockModel = await _context.Stocks.Include(s => s.Comments).FirstOrDefaultAsync(s => s.Id == id);
+            if (stockModel == null)
+            {
+                return null;
+            }
+
+            stockModel.Symbol = stockDto.Symbol ?? stockModel.Symbol;
+            stockModel.CompanyName = stockDto.CompanyName ?? stockModel.CompanyName;
+            stockModel.Purchase = stockDto.Purchase ?? stockModel.Purchase;
+            await _context.SaveChangesAsync();
+            return stockModel;
+        }
+
         public async Task<Stock?> UpdateStockAsync(int id, UpdateStockRequestDto stockDto)
         {
             var currrentStock = await _context.Stocks.FirstOrDefaultAsync(s => s.Id == id);

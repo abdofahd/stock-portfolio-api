@@ -1,0 +1,49 @@
+# Stock-Management-App
+
+ASP.NET Core Web API (.NET 10) لإدارة الأسهم والتعليقات عليها، مع Identity و JWT.
+اسم المشروع والـ namespace: `WebApplication1`.
+
+## التقنيات
+- EF Core 10 + SQL Server (`FAHD\SQLEXPRESS`، داتابيز `finshark`، Windows Auth)
+- ASP.NET Identity + JWT Bearer
+- Swagger (في Development بس)، و Newtonsoft.Json (تجاهل ReferenceLoop)
+
+## الهيكل
+- `Controllers/`: Account, Stock, Comment, Portfolio
+- `Repository/` + `Interfaces/`: الوصول للبيانات
+- `Extensions/ClaimsExtensions.cs`: `User.GetUsername()` من الـ token
+- `Services/TokenService.cs`: إنشاء الـ JWT
+- `DTOs/` + `Mappers/`: التحويل بين الـ entities والـ API (extension methods)
+- `Data/AppDBContext.cs`: `Stocks`, `Comments`, `Portfolios`، و seed للأدوار `Admin` و `User`
+- علاقة many-to-many بين `AppUser` و `Stock` عن طريق `Portfolio` (composite key: `AppUserId` + `StockId`)
+- `Models/`: Stock, Comment, AppUser, Portfolio
+- `Helpers/QueryObject.cs`: فلترة وترتيب و pagination
+
+## الـ Endpoints
+| Route | Methods | Auth |
+|---|---|---|
+| `api/account/register`, `api/account/login` | POST | لا |
+| `api/stock` | GET (Symbol, CompanyName, SortBy=Symbol, isDescending, PageNumber, PageSize), POST | نعم |
+| `api/stock/{id}` | GET, PUT, PATCH, DELETE | نعم |
+| `api/comment` | GET | نعم |
+| `api/comment/{id}` | GET, PUT, DELETE | نعم |
+| `api/comment/{stockId}` | POST | نعم |
+| `api/portfolio` | GET (أسهم الـ user الحالي) | نعم |
+| `api/portfolio/{stockId}` | POST, DELETE | نعم |
+
+## طريقة الكود المتبعة
+Controller ثم Repository (interface متسجل Scoped في `Program.cs`) ثم DbContext.
+
+## ملاحظات محتاجة مراجعة
+- migration `AddPortfolio` متطبق على الداتابيس (جدول `Portfolios` موجود).
+- `PortfolioController` بيجيب الـ user من claim الـ username (الـ token مفيهوش user id). اتجرب: العرض والإضافة والمسح شغالين.
+- الـ paging: `PageNumber` من 1 لـ 1000000 و `PageSize` من 1 لـ 100، وغير كده بيرجع 400.
+- `JWT:SigningKey` فاضي في `appsettings.json`. غالبًا القيمة في User Secrets (محتاج تأكيد).
+- الـ token مفيهوش role claims، فـ `[Authorize(Roles = ...)]` مش هيشتغل.
+- أي user مسجل يقدر يضيف ويعدل ويمسح الأسهم والتعليقات.
+- `Register` لو حصل exception بيسجله بـ `ILogger` ويرجع 500 برسالة عامة من غير تفاصيل.
+- `PATCH api/stock/{id}` بيعدل بس القيم المبعوتة من `Symbol` و `CompanyName` و `Purchase` (null يعني ما تتغيرش).
+
+## قواعد الشغل
+- ما تعدلش كود أو migrations غير بعد الموافقة.
+- ما تكتبش secrets في الملف ده ولا في الـ repo.

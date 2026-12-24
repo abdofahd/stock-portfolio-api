@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WebApplication1.Data;
 using WebApplication1.DTOs.Stock;
 using WebApplication1.Helpers;
 using WebApplication1.Interfaces;
@@ -13,11 +12,9 @@ namespace WebApplication1.Controllers
     [Authorize]
     public class StockController : ControllerBase
     {
-        private readonly AppDBContext _context;
         private readonly IStockRepository _stockRepository;
-        public StockController(AppDBContext context, IStockRepository stockRepository)
+        public StockController(IStockRepository stockRepository)
         {
-            _context = context;
             _stockRepository = stockRepository;
         }
 
@@ -67,18 +64,11 @@ namespace WebApplication1.Controllers
         [HttpPatch("{id:int}")]
         public async Task<IActionResult> PatchStock([FromRoute] int id, [FromBody] PatchUpdateStockDto patchUpdateDto)
         {
-            var stockModel = await _context.Stocks.FindAsync(id);
+            var stockModel = await _stockRepository.PatchStockAsync(id, patchUpdateDto);
             if (stockModel == null)
             {
                 return NotFound();
             }
-
-            stockModel.Symbol = patchUpdateDto.Symbol;
-            stockModel.CompanyName = patchUpdateDto.CompanyName;
-            stockModel.Purchase = patchUpdateDto.Purchase;
-        
-
-            await _context.SaveChangesAsync();
             return Ok(stockModel.ToStockDto());
         }
 

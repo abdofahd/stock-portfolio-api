@@ -1,10 +1,10 @@
-﻿namespace WebApplication1.DTOs.Stock
+namespace WebApplication1.DTOs.Stock
 {
+    // A null property means "do not change this value".
     public class PatchUpdateStockDto
     {
-        public string? Symbol { get; set; } = string.Empty;
-        public string? CompanyName { get; set; } = string.Empty;
-        public decimal Purchase { get; set; }
-
+        public string? Symbol { get; set; }
+        public string? CompanyName { get; set; }
+        public decimal? Purchase { get; set; }
     }
 }

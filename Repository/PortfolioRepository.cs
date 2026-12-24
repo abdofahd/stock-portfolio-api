@@ -1,0 +1,51 @@
+using Microsoft.EntityFrameworkCore;
+using WebApplication1.Data;
+using WebApplication1.Interfaces;
+using WebApplication1.Models;
+
+namespace WebApplication1.Repository
+{
+    public class PortfolioRepository : IPortfolioRepository
+    {
+        private readonly AppDBContext _context;
+        public PortfolioRepository(AppDBContext context)
+        {
+            _context = context;
+        }
+
+        public async Task<List<Stock>> GetUserPortfolioAsync(string appUserId)
+        {
+            return await _context.Stocks
+                .AsNoTracking()
+                .Include(s => s.Comments)
+                .Where(s => _context.Portfolios.Any(p => p.AppUserId == appUserId && p.StockId == s.Id))
+                .ToListAsync();
+        }
+
+        public async Task<bool> PortfolioExistsAsync(string appUserId, int stockId)
+        {
+            return await _context.Portfolios
+                .AnyAsync(p => p.AppUserId == appUserId && p.StockId == stockId);
+        }
+
+        public async Task<Portfolio> CreateAsync(Portfolio portfolio)
+        {
+            _context.Portfolios.Add(portfolio);
+            await _context.SaveChangesAsync();
+            return portfolio;
+        }
+
+        public async Task<Portfolio?> DeleteAsync(string appUserId, int stockId)
+        {
+            var portfolio = await _context.Portfolios
+                .FirstOrDefaultAsync(p => p.AppUserId == appUserId && p.StockId == stockId);
+            if (portfolio == null)
+            {
+                return null;
+            }
+            _context.Portfolios.Remove(portfolio);
+            await _context.SaveChangesAsync();
+            return portfolio;
+        }
+    }
+}
