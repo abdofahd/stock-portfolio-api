@@ -1,8 +1,8 @@
 using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.SwaggerGen;
-using WebApplication1.Middleware;
+using StockPortfolio.Api.Middleware;
 
-namespace WebApplication1.Filters
+namespace StockPortfolio.Api.Filters
 {
     // Shows the Idempotency-Key header in Swagger.
     public class IdempotencyHeaderOperationFilter : IOperationFilter

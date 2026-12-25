@@ -2,11 +2,11 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
-using WebApplication1.DTOs.Account;
-using WebApplication1.Interfaces;
-using WebApplication1.Models;
+using StockPortfolio.Api.DTOs.Account;
+using StockPortfolio.Api.Interfaces;
+using StockPortfolio.Api.Models;
 
-namespace WebApplication1.Controllers
+namespace StockPortfolio.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]

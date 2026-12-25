@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations.Schema;
 
-namespace WebApplication1.Models
+namespace StockPortfolio.Api.Models
 {
     [Table("Stocks")]
     public class Stock

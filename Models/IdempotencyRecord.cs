@@ -1,4 +1,4 @@
-namespace WebApplication1.Models
+namespace StockPortfolio.Api.Models
 {
     public class IdempotencyRecord
     {

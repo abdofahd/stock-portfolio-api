@@ -1,7 +1,7 @@
-﻿using WebApplication1.DTOs.Comment;
-using WebApplication1.Models;
+﻿using StockPortfolio.Api.DTOs.Comment;
+using StockPortfolio.Api.Models;
 
-namespace WebApplication1.Interfaces
+namespace StockPortfolio.Api.Interfaces
 {
     public interface ICommentRepository
     {

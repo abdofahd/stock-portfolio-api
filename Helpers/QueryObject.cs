@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WebApplication1.Helpers
+namespace StockPortfolio.Api.Helpers
 {
     public class QueryObject
     {

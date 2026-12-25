@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
 
-namespace WebApplication1.Models
+namespace StockPortfolio.Api.Models
 {
     public class AppUser : IdentityUser
     {

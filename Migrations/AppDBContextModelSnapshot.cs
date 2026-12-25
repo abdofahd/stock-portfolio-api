@@ -4,11 +4,11 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using WebApplication1.Data;
+using StockPortfolio.Api.Data;
 
 #nullable disable
 
-namespace WebApplication1.Migrations
+namespace StockPortfolio.Api.Migrations
 {
     [DbContext(typeof(AppDBContext))]
     partial class AppDBContextModelSnapshot : ModelSnapshot
@@ -171,7 +171,7 @@ namespace WebApplication1.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.AppUser", b =>
+            modelBuilder.Entity("StockPortfolio.Api.Models.AppUser", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -236,7 +236,7 @@ namespace WebApplication1.Migrations
                     b.ToTable("AspNetUsers", (string)null);
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.Comment", b =>
+            modelBuilder.Entity("StockPortfolio.Api.Models.Comment", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -265,7 +265,7 @@ namespace WebApplication1.Migrations
                     b.ToTable("Comments");
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.IdempotencyRecord", b =>
+            modelBuilder.Entity("StockPortfolio.Api.Models.IdempotencyRecord", b =>
                 {
                     b.Property<string>("UserName")
                         .HasMaxLength(256)
@@ -301,7 +301,7 @@ namespace WebApplication1.Migrations
                     b.ToTable("IdempotencyRecords");
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.Portfolio", b =>
+            modelBuilder.Entity("StockPortfolio.Api.Models.Portfolio", b =>
                 {
                     b.Property<string>("AppUserId")
                         .HasColumnType("nvarchar(450)");
@@ -316,7 +316,7 @@ namespace WebApplication1.Migrations
                     b.ToTable("Portfolios");
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.Stock", b =>
+            modelBuilder.Entity("StockPortfolio.Api.Models.Stock", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -361,7 +361,7 @@ namespace WebApplication1.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("WebApplication1.Models.AppUser", null)
+                    b.HasOne("StockPortfolio.Api.Models.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -370,7 +370,7 @@ namespace WebApplication1.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("WebApplication1.Models.AppUser", null)
+                    b.HasOne("StockPortfolio.Api.Models.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -385,7 +385,7 @@ namespace WebApplication1.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("WebApplication1.Models.AppUser", null)
+                    b.HasOne("StockPortfolio.Api.Models.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -394,31 +394,31 @@ namespace WebApplication1.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("WebApplication1.Models.AppUser", null)
+                    b.HasOne("StockPortfolio.Api.Models.AppUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.Comment", b =>
+            modelBuilder.Entity("StockPortfolio.Api.Models.Comment", b =>
                 {
-                    b.HasOne("WebApplication1.Models.Stock", "Stock")
+                    b.HasOne("StockPortfolio.Api.Models.Stock", "Stock")
                         .WithMany("Comments")
                         .HasForeignKey("StockId");
 
                     b.Navigation("Stock");
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.Portfolio", b =>
+            modelBuilder.Entity("StockPortfolio.Api.Models.Portfolio", b =>
                 {
-                    b.HasOne("WebApplication1.Models.AppUser", "AppUser")
+                    b.HasOne("StockPortfolio.Api.Models.AppUser", "AppUser")
                         .WithMany("Portfolios")
                         .HasForeignKey("AppUserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("WebApplication1.Models.Stock", "Stock")
+                    b.HasOne("StockPortfolio.Api.Models.Stock", "Stock")
                         .WithMany("Portfolios")
                         .HasForeignKey("StockId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -429,12 +429,12 @@ namespace WebApplication1.Migrations
                     b.Navigation("Stock");
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.AppUser", b =>
+            modelBuilder.Entity("StockPortfolio.Api.Models.AppUser", b =>
                 {
                     b.Navigation("Portfolios");
                 });
 
-            modelBuilder.Entity("WebApplication1.Models.Stock", b =>
+            modelBuilder.Entity("StockPortfolio.Api.Models.Stock", b =>
                 {
                     b.Navigation("Comments");
 

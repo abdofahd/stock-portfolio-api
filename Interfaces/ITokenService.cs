@@ -1,6 +1,6 @@
-﻿using WebApplication1.Models;
+﻿using StockPortfolio.Api.Models;
 
-namespace WebApplication1.Interfaces
+namespace StockPortfolio.Api.Interfaces
 {
     public interface ITokenService
     {

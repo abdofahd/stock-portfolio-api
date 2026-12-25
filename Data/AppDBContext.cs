@@ -2,9 +2,9 @@
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using WebApplication1.Models;
+using StockPortfolio.Api.Models;
 
-namespace WebApplication1.Data
+namespace StockPortfolio.Api.Data
 {
     public class AppDBContext : IdentityDbContext<AppUser>
     {

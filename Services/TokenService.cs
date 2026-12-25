@@ -1,10 +1,10 @@
 ﻿using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
-using WebApplication1.Interfaces;
-using WebApplication1.Models;
+using StockPortfolio.Api.Interfaces;
+using StockPortfolio.Api.Models;
 
-namespace WebApplication1.Services
+namespace StockPortfolio.Api.Services
 {
     public class TokenService : ITokenService
     {

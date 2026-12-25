@@ -1,11 +1,11 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Storage;
-using WebApplication1.Data;
-using WebApplication1.Interfaces;
-using WebApplication1.Models;
+using StockPortfolio.Api.Data;
+using StockPortfolio.Api.Interfaces;
+using StockPortfolio.Api.Models;
 
-namespace WebApplication1.Services
+namespace StockPortfolio.Api.Services
 {
     public class IdempotencyService : IIdempotencyService
     {

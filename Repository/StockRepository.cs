@@ -1,14 +1,14 @@
 ﻿using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using WebApplication1.Data;
-using WebApplication1.DTOs.Stock;
-using WebApplication1.Helpers;
-using WebApplication1.Interfaces;
-using WebApplication1.Mappers;
-using WebApplication1.Models;
+using StockPortfolio.Api.Data;
+using StockPortfolio.Api.DTOs.Stock;
+using StockPortfolio.Api.Helpers;
+using StockPortfolio.Api.Interfaces;
+using StockPortfolio.Api.Mappers;
+using StockPortfolio.Api.Models;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
-namespace WebApplication1.Repository
+namespace StockPortfolio.Api.Repository
 {
     public class StockRepository : IStockRepository
     {
@@ -110,7 +110,7 @@ namespace WebApplication1.Repository
 
         public async Task<Stock?> UpdateStockAsync(int id, UpdateStockRequestDto stockDto)
         {
-            var currrentStock = await _context.Stocks.FirstOrDefaultAsync(s => s.Id == id);
+            var currrentStock = await _context.Stocks.Include(s => s.Comments).FirstOrDefaultAsync(s => s.Id == id);
             if (currrentStock == null)
             {
                 return null;

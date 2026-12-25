@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WebApplication1.DTOs.Comment
+namespace StockPortfolio.Api.DTOs.Comment
 {
     public class UpdateCommentRequestDto
     {

@@ -1,12 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using WebApplication1.DTOs.Stock;
-using WebApplication1.Helpers;
-using WebApplication1.Interfaces;
-using WebApplication1.Mappers;
-using WebApplication1.Middleware;
+using StockPortfolio.Api.DTOs.Stock;
+using StockPortfolio.Api.Helpers;
+using StockPortfolio.Api.Interfaces;
+using StockPortfolio.Api.Mappers;
+using StockPortfolio.Api.Middleware;
 
-namespace WebApplication1.Controllers
+namespace StockPortfolio.Api.Controllers
 {
     [Route("api/stock")]
     [ApiController]

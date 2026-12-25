@@ -1,10 +1,10 @@
-# Stock-Management-App
+# stock-portfolio-api
 
 ASP.NET Core Web API (.NET 10) لإدارة الأسهم والتعليقات عليها، مع Identity و JWT.
-اسم المشروع والـ namespace: `WebApplication1`.
+اسم المشروع والـ namespace: `StockPortfolio.Api`.
 
 ## التقنيات
-- EF Core 10 + SQL Server (داتابيز `finshark`، Windows Auth)
+- EF Core 10 + SQL Server (داتابيز `StockPortfolioDb`، Windows Auth)
 - ASP.NET Identity + JWT Bearer
 - Swagger (في Development بس)، و Newtonsoft.Json (تجاهل ReferenceLoop)
 
@@ -56,7 +56,7 @@ Controller ثم Repository (interface متسجل Scoped في `Program.cs`) ثم 
 - migration `AddPortfolio` متطبق على الداتابيس (جدول `Portfolios` موجود).
 - `PortfolioController` بيجيب الـ user من claim الـ username (الـ token مفيهوش user id). اتجرب: العرض والإضافة والمسح شغالين.
 - الـ paging: `PageNumber` من 1 لـ 1000000 و `PageSize` من 1 لـ 100، وغير كده بيرجع 400.
-- `JWT:SigningKey` فاضي في `appsettings.json`. غالبًا القيمة في User Secrets (محتاج تأكيد).
+- `JWT:SigningKey` فاضي في `appsettings.json`. القيمة في User Secrets (اتأكدت).
 - الـ token مفيهوش role claims، فـ `[Authorize(Roles = ...)]` مش هيشتغل.
 - أي user مسجل يقدر يضيف ويعدل ويمسح الأسهم والتعليقات.
 - `Register` لو حصل exception بيسجله بـ `ILogger` ويرجع 500 برسالة عامة من غير تفاصيل.

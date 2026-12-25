@@ -6,13 +6,13 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using System.Text;
 using System.Threading.RateLimiting;
-using WebApplication1.Data;
-using WebApplication1.Filters;
-using WebApplication1.Interfaces;
-using WebApplication1.Middleware;
-using WebApplication1.Models;
-using WebApplication1.Repository;
-using WebApplication1.Services;
+using StockPortfolio.Api.Data;
+using StockPortfolio.Api.Filters;
+using StockPortfolio.Api.Interfaces;
+using StockPortfolio.Api.Middleware;
+using StockPortfolio.Api.Models;
+using StockPortfolio.Api.Repository;
+using StockPortfolio.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

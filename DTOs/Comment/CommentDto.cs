@@ -1,4 +1,4 @@
-﻿namespace WebApplication1.DTOs.Comment
+﻿namespace StockPortfolio.Api.DTOs.Comment
 {
     public class CommentDto
     {

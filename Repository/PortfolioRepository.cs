@@ -1,10 +1,10 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
-using WebApplication1.Data;
-using WebApplication1.Interfaces;
-using WebApplication1.Models;
+using StockPortfolio.Api.Data;
+using StockPortfolio.Api.Interfaces;
+using StockPortfolio.Api.Models;
 
-namespace WebApplication1.Repository
+namespace StockPortfolio.Api.Repository
 {
     public class PortfolioRepository : IPortfolioRepository
     {

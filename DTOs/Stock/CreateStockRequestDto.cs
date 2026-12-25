@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WebApplication1.DTOs.Stock
+namespace StockPortfolio.Api.DTOs.Stock
 {
     public class CreateStockRequestDto
     {

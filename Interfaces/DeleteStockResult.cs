@@ -1,4 +1,4 @@
-namespace WebApplication1.Interfaces
+namespace StockPortfolio.Api.Interfaces
 {
     public enum DeleteStockResult
     {

@@ -1,4 +1,4 @@
-# Stock-Management-App
+# stock-portfolio-api
 
 ASP.NET Core Web API for managing stocks, comments and user portfolios, with Identity and JWT authentication.
 
@@ -28,27 +28,27 @@ dotnet tool install --global dotnet-ef
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/abdofahd/Stock-Management-App.git
-   cd Stock-Management-App
+   git clone https://github.com/abdofahd/stock-portfolio-api.git
+   cd stock-portfolio-api
    ```
 
 2. Set your connection string and a JWT signing key (at least 64 characters) with User Secrets:
 
    ```bash
-   dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=.\SQLEXPRESS;Database=finshark;Integrated Security=True;TrustServerCertificate=True" --project WebApplication1.csproj
-   dotnet user-secrets set "JWT:SigningKey" "<your-long-random-key>" --project WebApplication1.csproj
+   dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=.\SQLEXPRESS;Database=StockPortfolioDb;Integrated Security=True;TrustServerCertificate=True" --project StockPortfolio.Api.csproj
+   dotnet user-secrets set "JWT:SigningKey" "<your-long-random-key>" --project StockPortfolio.Api.csproj
    ```
 
 3. Create the database:
 
    ```bash
-   dotnet ef database update --project WebApplication1.csproj
+   dotnet ef database update --project StockPortfolio.Api.csproj
    ```
 
 4. Run the API:
 
    ```bash
-   dotnet run --project WebApplication1.csproj --launch-profile https
+   dotnet run --project StockPortfolio.Api.csproj --launch-profile https
    ```
 
 5. Open Swagger at `https://localhost:7263/swagger`.

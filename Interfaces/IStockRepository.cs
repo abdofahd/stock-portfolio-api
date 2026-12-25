@@ -1,8 +1,8 @@
-﻿using WebApplication1.DTOs.Stock;
-using WebApplication1.Helpers;
-using WebApplication1.Models;
+﻿using StockPortfolio.Api.DTOs.Stock;
+using StockPortfolio.Api.Helpers;
+using StockPortfolio.Api.Models;
 
-namespace WebApplication1.Interfaces
+namespace StockPortfolio.Api.Interfaces
 {
     public interface IStockRepository
     {

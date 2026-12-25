@@ -1,4 +1,4 @@
-namespace WebApplication1.Middleware
+namespace StockPortfolio.Api.Middleware
 {
     // Marks an action that accepts the optional Idempotency-Key header.
     [AttributeUsage(AttributeTargets.Method)]

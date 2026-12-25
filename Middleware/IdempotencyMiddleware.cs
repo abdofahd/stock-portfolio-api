@@ -1,10 +1,10 @@
 using System.Security.Cryptography;
 using System.Text;
-using WebApplication1.Extensions;
-using WebApplication1.Interfaces;
-using WebApplication1.Models;
+using StockPortfolio.Api.Extensions;
+using StockPortfolio.Api.Interfaces;
+using StockPortfolio.Api.Models;
 
-namespace WebApplication1.Middleware
+namespace StockPortfolio.Api.Middleware
 {
     public class IdempotencyMiddleware
     {

@@ -1,6 +1,6 @@
-﻿using WebApplication1.DTOs.Comment;
+﻿using StockPortfolio.Api.DTOs.Comment;
 
-namespace WebApplication1.DTOs.Stock
+namespace StockPortfolio.Api.DTOs.Stock
 {
     public class StockDto
     {

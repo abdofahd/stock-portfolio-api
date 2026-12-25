@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Instructions for Claude when working on **Stock-Management-App**.
+Instructions for Claude when working on **stock-portfolio-api**.
 
 ## 1. Read first
 
@@ -24,8 +24,8 @@ Ask when a requirement is unclear. Updating `PROJECT.md` does not need approval.
 ASP.NET Core Web API for stocks, comments and user portfolios.
 
 - .NET 10, nullable reference types and implicit usings enabled
-- Project and root namespace: `WebApplication1`
-- EF Core 10 with SQL Server (Windows authentication, database `finshark`)
+- Project and root namespace: `StockPortfolio.Api`
+- EF Core 10 with SQL Server (Windows authentication, database `StockPortfolioDb`)
 - ASP.NET Core Identity with JWT Bearer
 - Newtonsoft.Json (reference loops ignored), Swagger UI in Development only
 
@@ -137,7 +137,7 @@ Known exceptions, do not copy them:
 
 ## 13. Testing and verification
 
-- After every approved code change, run `dotnet build WebApplication1.csproj` and report the exact result (errors and warnings).
+- After every approved code change, run `dotnet build StockPortfolio.Api.csproj` and report the exact result (errors and warnings).
 - Fix errors that your change introduced.
 - There are no automated tests. Do not add a test project or testing packages without approval.
 - A successful build does not prove behavior. State clearly what was not tested.

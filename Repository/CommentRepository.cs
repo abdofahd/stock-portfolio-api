@@ -1,11 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using WebApplication1.Data;
-using WebApplication1.DTOs.Comment;
-using WebApplication1.Interfaces;
-using WebApplication1.Mappers;
-using WebApplication1.Models;
+using StockPortfolio.Api.Data;
+using StockPortfolio.Api.DTOs.Comment;
+using StockPortfolio.Api.Interfaces;
+using StockPortfolio.Api.Mappers;
+using StockPortfolio.Api.Models;
 
-namespace WebApplication1.Repository
+namespace StockPortfolio.Api.Repository
 {
     public class CommentRepository : ICommentRepository
     {

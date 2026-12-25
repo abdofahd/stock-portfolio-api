@@ -1,7 +1,7 @@
-﻿using WebApplication1.DTOs.Stock;
-using WebApplication1.Models;
+﻿using StockPortfolio.Api.DTOs.Stock;
+using StockPortfolio.Api.Models;
 
-namespace WebApplication1.Mappers
+namespace StockPortfolio.Api.Mappers
 {
     public static class StockMappers
     {

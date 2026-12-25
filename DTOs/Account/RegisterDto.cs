@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 
-namespace WebApplication1.DTOs.Account
+namespace StockPortfolio.Api.DTOs.Account
 {
     public class RegisterDto
     {
