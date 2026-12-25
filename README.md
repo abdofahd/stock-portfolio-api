@@ -70,4 +70,6 @@ All endpoints except register and login need a JWT token.
 
 `POST api/stock` and `POST api/comment/{stockId}` accept an optional `Idempotency-Key` header (1 to 100 characters). Send a new GUID for each operation and reuse it on retries: the first successful response is returned again, and nothing is created twice. Reusing a key for a different request returns `422`. Keys last 24 hours.
 
+A stock that has comments cannot be deleted (`400`). Delete its comments first.
+
 `GET api/stock` accepts `Symbol`, `CompanyName`, `SortBy=Symbol`, `isDescending`, `PageNumber` and `PageSize` (1 to 100).

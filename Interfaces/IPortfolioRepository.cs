@@ -6,7 +6,7 @@ namespace WebApplication1.Interfaces
     {
         Task<List<Stock>> GetUserPortfolioAsync(string appUserId);
         Task<bool> PortfolioExistsAsync(string appUserId, int stockId);
-        Task<Portfolio> CreateAsync(Portfolio portfolio);
+        Task<Portfolio?> CreateAsync(Portfolio portfolio);
         Task<Portfolio?> DeleteAsync(string appUserId, int stockId);
     }
 }

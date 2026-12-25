@@ -51,8 +51,8 @@ ASP.NET Core Web API (.NET 10) لإدارة الأسهم والتعليقات ع
 Controller ثم Repository (interface متسجل Scoped في `Program.cs`) ثم DbContext.
 
 ## ملاحظات محتاجة مراجعة
-- `DELETE api/stock/{id}` بيرجع 500 لو السهم عليه تعليقات (foreign key `FK_Comments_Stocks_StockId`).
-- إضافة نفس السهم للـ portfolio بطلبات متزامنة ممكن ترجع 500 (الداتابيس بيمنع التكرار).
+- `DELETE api/stock/{id}` بيرفض بـ 400 ورسالة واضحة لو السهم عليه تعليقات (لازم تتمسح الأول).
+- إضافة نفس السهم للـ portfolio مرتين، حتى بطلبات متزامنة، بترجع 400.
 - migration `AddPortfolio` متطبق على الداتابيس (جدول `Portfolios` موجود).
 - `PortfolioController` بيجيب الـ user من claim الـ username (الـ token مفيهوش user id). اتجرب: العرض والإضافة والمسح شغالين.
 - الـ paging: `PageNumber` من 1 لـ 1000000 و `PageSize` من 1 لـ 100، وغير كده بيرجع 400.

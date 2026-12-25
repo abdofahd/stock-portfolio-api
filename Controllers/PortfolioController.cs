@@ -62,7 +62,11 @@ namespace WebApplication1.Controllers
             {
                 return BadRequest("Stock is already in your portfolio");
             }
-            await _portfolioRepository.CreateAsync(new Portfolio { AppUserId = user.Id, StockId = stockId });
+            var created = await _portfolioRepository.CreateAsync(new Portfolio { AppUserId = user.Id, StockId = stockId });
+            if (created == null)
+            {
+                return BadRequest("Stock is already in your portfolio");
+            }
             return StatusCode(StatusCodes.Status201Created);
         }
 

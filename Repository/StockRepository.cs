@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
 using WebApplication1.DTOs.Stock;
 using WebApplication1.Helpers;
@@ -25,16 +26,25 @@ namespace WebApplication1.Repository
             return stockModel;
         }
 
-        public async Task<Stock?> DeleteStockAsync(int id)
+        public async Task<DeleteStockResult> DeleteStockAsync(int id)
         {
             var stockModel = await _context.Stocks.FirstOrDefaultAsync(s => s.Id == id);
             if (stockModel == null)
             {
-                return null;
+                return DeleteStockResult.NotFound;
             }
             _context.Stocks.Remove(stockModel);
-            await _context.SaveChangesAsync();
-            return stockModel;
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            // The foreign key refuses the delete, also when a comment is added at the same moment.
+            catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 547 } sql
+                && sql.Message.Contains("FK_Comments_Stocks_StockId"))
+            {
+                return DeleteStockResult.HasComments;
+            }
+            return DeleteStockResult.Deleted;
         }
 
         public async Task<List<Stock>> GetAllStocksAsync(QueryObject query)

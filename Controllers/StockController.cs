@@ -77,10 +77,14 @@ namespace WebApplication1.Controllers
         [HttpDelete("{id:int}")]
         public async Task<IActionResult> DeleteStock([FromRoute] int id)
         {
-            var stockModel = await _stockRepository.DeleteStockAsync(id);
-            if (stockModel == null)
+            var result = await _stockRepository.DeleteStockAsync(id);
+            if (result == DeleteStockResult.NotFound)
             {
                 return NotFound();
+            }
+            if (result == DeleteStockResult.HasComments)
+            {
+                return BadRequest("Stock cannot be deleted because it has comments. Delete its comments first.");
             }
             return NoContent();
         }

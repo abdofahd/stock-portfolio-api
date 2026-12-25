@@ -11,7 +11,7 @@ namespace WebApplication1.Interfaces
         Task<Stock> CreateStockAsync(CreateStockRequestDto StockDto);
         Task<Stock?> UpdateStockAsync(int id, UpdateStockRequestDto stockDto);
         Task<Stock?> PatchStockAsync(int id, PatchUpdateStockDto stockDto);
-        Task<Stock?> DeleteStockAsync(int id);
+        Task<DeleteStockResult> DeleteStockAsync(int id);
         Task<bool> StockExists(int id); 
 
     }

@@ -1,3 +1,4 @@
+using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using WebApplication1.Data;
 using WebApplication1.Interfaces;
@@ -28,10 +29,18 @@ namespace WebApplication1.Repository
                 .AnyAsync(p => p.AppUserId == appUserId && p.StockId == stockId);
         }
 
-        public async Task<Portfolio> CreateAsync(Portfolio portfolio)
+        public async Task<Portfolio?> CreateAsync(Portfolio portfolio)
         {
             _context.Portfolios.Add(portfolio);
-            await _context.SaveChangesAsync();
+            try
+            {
+                await _context.SaveChangesAsync();
+            }
+            // Another request added the same stock first.
+            catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2627 or 2601 })
+            {
+                return null;
+            }
             return portfolio;
         }
 
