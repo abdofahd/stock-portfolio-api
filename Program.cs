@@ -7,7 +7,9 @@ using Microsoft.OpenApi;
 using System.Text;
 using System.Threading.RateLimiting;
 using WebApplication1.Data;
+using WebApplication1.Filters;
 using WebApplication1.Interfaces;
+using WebApplication1.Middleware;
 using WebApplication1.Models;
 using WebApplication1.Repository;
 using WebApplication1.Services;
@@ -29,9 +31,11 @@ builder.Services.AddScoped<IStockRepository, StockRepository>();
 builder.Services.AddScoped<ICommentRepository, CommentRepository>();
 builder.Services.AddScoped<IPortfolioRepository, PortfolioRepository>();
 builder.Services.AddScoped<ITokenService, TokenService>();
+builder.Services.AddScoped<IIdempotencyService, IdempotencyService>();
 builder.Services.AddSwaggerGen(option =>
 {
     option.SwaggerDoc("v1", new OpenApiInfo { Title = "Demo API", Version = "v1" });
+    option.OperationFilter<IdempotencyHeaderOperationFilter>();
 
     option.AddSecurityDefinition("bearer", new OpenApiSecurityScheme
     {
@@ -114,6 +118,8 @@ app.UseRateLimiter();
 
 app.UseAuthentication();
 app.UseAuthorization();
+// After authorization, so keys are scoped to a signed-in user.
+app.UseMiddleware<IdempotencyMiddleware>();
 
 app.MapControllers();
 

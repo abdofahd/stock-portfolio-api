@@ -14,6 +14,9 @@ ASP.NET Core Web API (.NET 10) لإدارة الأسهم والتعليقات ع
 - `Repository/` + `Interfaces/`: الوصول للبيانات
 - `Extensions/ClaimsExtensions.cs`: `User.GetUsername()` من الـ token
 - `Services/TokenService.cs`: إنشاء الـ JWT
+- `Services/IdempotencyService.cs`: حجز وحفظ مفاتيح الـ idempotency (بيستخدم `AppDBContext` مباشرة، استثناء من الـ Repository)
+- `Middleware/`: `IdempotencyMiddleware` و `[Idempotent]`
+- `Filters/`: إظهار header الـ `Idempotency-Key` في Swagger
 - `DTOs/` + `Mappers/`: التحويل بين الـ entities والـ API (extension methods)
 - `Data/AppDBContext.cs`: `Stocks`, `Comments`, `Portfolios`، و seed للأدوار `Admin` و `User`
 - علاقة many-to-many بين `AppUser` و `Stock` عن طريق `Portfolio` (composite key: `AppUserId` + `StockId`)
@@ -32,6 +35,13 @@ ASP.NET Core Web API (.NET 10) لإدارة الأسهم والتعليقات ع
 | `api/portfolio` | GET (أسهم الـ user الحالي) | نعم |
 | `api/portfolio/{stockId}` | POST, DELETE | نعم |
 
+## Idempotency
+- الـ header `Idempotency-Key` اختياري (من 1 لـ 100 حرف) على `POST api/stock` و `POST api/comment/{stockId}` بس.
+- الـ primary key (`UserName` + `Key`) هو اللي بيحدد مين يحجز المفتاح، والحجز والحفظ في transaction واحدة.
+- نفس المفتاح ونفس الـ request بيرجع الرد المحفوظ، و request مختلف بيرجع 422.
+- الردود غير 2xx مش بتتحفظ. المفتاح صالح 24 ساعة، ومفيش مسح دوري للصفوف القديمة.
+- migration `AddIdempotency` متطبق على الداتابيس. اتجرب: الإعادة، والطلبات المتزامنة، و 422، وفك المفتاح بعد الفشل. انتهاء الـ 24 ساعة ما اتجربش.
+
 ## Rate limiting والـ proxy
 - `POST api/account/login` ليه حد 5 محاولات في الدقيقة لكل IP، وبعدها بيرجع 429 (من غير body).
 - العدادات في الـ memory: بتتصفر مع الـ restart ومش مشتركة بين أكتر من server.
@@ -41,6 +51,8 @@ ASP.NET Core Web API (.NET 10) لإدارة الأسهم والتعليقات ع
 Controller ثم Repository (interface متسجل Scoped في `Program.cs`) ثم DbContext.
 
 ## ملاحظات محتاجة مراجعة
+- `DELETE api/stock/{id}` بيرجع 500 لو السهم عليه تعليقات (foreign key `FK_Comments_Stocks_StockId`).
+- إضافة نفس السهم للـ portfolio بطلبات متزامنة ممكن ترجع 500 (الداتابيس بيمنع التكرار).
 - migration `AddPortfolio` متطبق على الداتابيس (جدول `Portfolios` موجود).
 - `PortfolioController` بيجيب الـ user من claim الـ username (الـ token مفيهوش user id). اتجرب: العرض والإضافة والمسح شغالين.
 - الـ paging: `PageNumber` من 1 لـ 1000000 و `PageSize` من 1 لـ 100، وغير كده بيرجع 400.

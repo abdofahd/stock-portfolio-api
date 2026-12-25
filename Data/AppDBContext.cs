@@ -16,10 +16,19 @@ namespace WebApplication1.Data
         public DbSet<Stock> Stocks { get; set; }
         public DbSet<Comment> Comments { get; set; }
         public DbSet<Portfolio> Portfolios { get; set; }
+        public DbSet<IdempotencyRecord> IdempotencyRecords { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+            builder.Entity<IdempotencyRecord>(entity =>
+            {
+                entity.HasKey(r => new { r.UserName, r.Key });
+                entity.Property(r => r.UserName).HasMaxLength(256);
+                // Binary collation: keys that differ only by letter case stay different.
+                entity.Property(r => r.Key).HasMaxLength(100).UseCollation("Latin1_General_BIN2");
+                entity.Property(r => r.RequestHash).HasMaxLength(64);
+            });
             builder.Entity<Portfolio>()
                 .HasKey(p => new { p.AppUserId, p.StockId });
             builder.Entity<Portfolio>()

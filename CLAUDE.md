@@ -43,7 +43,7 @@ ASP.NET Core Web API for stocks, comments and user portfolios.
 | `Extensions/` | `ClaimsExtensions` |
 | `Migrations/` | EF Core migrations |
 
-There is no custom middleware and no test project.
+The only custom middleware is `Middleware/IdempotencyMiddleware`, active only on `[Idempotent]` actions. There is no test project.
 
 `dab-config.json` configures Data API builder: MCP only (REST and GraphQL off), read-only access to `Stocks` and `Comments`, anonymous role, development mode. It is separate from the Web API.
 
@@ -63,6 +63,7 @@ The flow is **Controller -> Repository (interface) -> DbContext**.
 
 Known exceptions, do not copy them:
 - `AccountController` uses `UserManager` and `SignInManager` directly (normal for Identity). `PortfolioController` also uses `UserManager`.
+- `IdempotencyService` uses `AppDBContext` directly (approved structure).
 - `CommentController` injects `AppDBContext` but does not use it, and inherits `Controller` instead of `ControllerBase`.
 
 ## 5. C# naming and code style

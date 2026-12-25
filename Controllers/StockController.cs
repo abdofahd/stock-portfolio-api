@@ -4,6 +4,7 @@ using WebApplication1.DTOs.Stock;
 using WebApplication1.Helpers;
 using WebApplication1.Interfaces;
 using WebApplication1.Mappers;
+using WebApplication1.Middleware;
 
 namespace WebApplication1.Controllers
 {
@@ -43,6 +44,7 @@ namespace WebApplication1.Controllers
         }
 
         [HttpPost]
+        [Idempotent]
         public async Task<IActionResult> CreateStock([FromBody] CreateStockRequestDto stockDto)
         {
             var createdStock = await _stockRepository.CreateStockAsync(stockDto);

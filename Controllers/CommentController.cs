@@ -4,6 +4,7 @@ using WebApplication1.Data;
 using WebApplication1.DTOs.Comment;
 using WebApplication1.Interfaces;
 using WebApplication1.Mappers;
+using WebApplication1.Middleware;
 
 namespace WebApplication1.Controllers
 {
@@ -48,6 +49,7 @@ namespace WebApplication1.Controllers
         }
 
         [HttpPost("{stockId:int}")]
+        [Idempotent]
         public async Task<IActionResult> createComment([FromRoute] int stockId,[FromBody] CreateCommentRequestDto commentDto)
         {
             if (!ModelState.IsValid)
